@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优刻得 · 外部合作推广信息源</title>
+<style>
+/* ============================================================
+   瑞士制式：网格、发丝线、数字即构图、单一强调色
+   表面 #FFF / #F4F4F1 · 无衬线 · 等宽数字 · 强对齐
+   ============================================================ */
+:root{
+  --ground:#F4F4F1;
+  --card:#FFFFFF;
+  --ink:#16181A;
+  --ink2:#5F6368;
+  --ink3:#9AA0A6;
+  --ink4:#BFC2BE;
+  --line:#E4E4DF;
+  --line2:#CFCFC8;
+  --acc:#123B2C;
+  --acc2:#2C5F49;
+  --accsoft:#EBF1ED;
+  --warn:#B3261E;
+  --warnsoft:#F7E7E5;
+  --sans:"Helvetica Neue",Helvetica,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-size-adjust:100%}
+body{
+  background:var(--ground);color:var(--ink);
+  font:13px/1.55 var(--sans);
+  padding:0 0 72px;
+  font-variant-numeric:tabular-nums;
+}
+.num,.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{max-width:1520px;margin:0 auto;padding:0 32px}
+
+/* ---------- 顶栏 ---------- */
+header{
+  border-bottom:1px solid var(--line2);background:rgba(244,244,241,.93);
+  backdrop-filter:blur(12px);position:sticky;top:0;z-index:60;
+}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:58px}
+.brand{display:flex;align-items:baseline;gap:14px;min-width:0}
+.brand h1{font-size:14px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand h1 span{color:var(--ink3);font-weight:400}
+.brand .dt{font-size:10.5px;color:var(--ink3);letter-spacing:.1em;
+  padding-left:14px;border-left:1px solid var(--line2);white-space:nowrap}
+nav{display:flex;gap:26px}
+nav button{
+  font:400 12.5px/1 var(--sans);color:var(--ink3);background:none;border:0;
+  padding:19px 0 18px;cursor:pointer;letter-spacing:.02em;
+  border-bottom:2px solid transparent;transition:color .16s,border-color .16s;
+}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+
+/* ---------- KPI ---------- */
+.kpiwrap{display:grid;grid-template-columns:236px 1fr;gap:0;
+  margin-top:24px;border:1px solid var(--line2);background:var(--card)}
+.kpihero{padding:18px 20px 16px;border-right:1px solid var(--line2);
+  display:flex;flex-direction:column;justify-content:center}
+.kpihero b{font-size:52px;line-height:.92;font-weight:400;letter-spacing:-.03em;color:var(--ink)}
+.kpihero span{font-size:10px;color:var(--ink3);letter-spacing:.14em;
+  text-transform:uppercase;margin-top:9px;display:block}
+.kpibar{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));
+  gap:1px;background:var(--line)}
+.kpibar>div{background:var(--card);padding:14px 14px 13px}
+.kpibar b{display:block;font-size:23px;line-height:1;font-weight:400;
+  letter-spacing:-.02em;color:var(--ink)}
+.kpibar span{display:block;font-size:10px;color:var(--ink3);letter-spacing:.09em;
+  margin-top:8px;line-height:1.3}
+.kpibar .k-acc b{color:var(--acc)}
+.kpibar .k-warn b{color:var(--warn)}
+.kpibar .k-mute b{color:var(--ink3)}
+
+/* ---------- 说明条 ---------- */
+.brief{margin:22px 0 0;padding:15px 0 14px;border-top:1px solid var(--line2);
+  border-bottom:1px solid var(--line2);font-size:12.5px;color:var(--ink2);
+  line-height:1.78;max-width:1180px}
+.brief .lab{display:inline-block;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acc);border:1px solid var(--line2);
+  padding:2px 6px;margin-right:10px;vertical-align:1px}
+.brief b{color:var(--ink);font-weight:600}
+.brief i{font-style:normal;color:var(--warn);font-weight:500}
+.brief .ln{display:block;margin-top:9px;padding-top:9px;border-top:1px dotted var(--line2)}
+
+/* ---------- 筛选栏 ---------- */
+.tools{position:sticky;top:58px;z-index:50;background:var(--ground);
+  padding:14px 0 0;border-bottom:1px solid var(--line2);margin-bottom:0}
+.tools-row{display:flex;gap:0 16px;align-items:center;flex-wrap:wrap}
+.fgroup{display:flex;align-items:center;gap:7px;padding:0 0 13px}
+.flabel{font-size:9.5px;color:var(--ink3);letter-spacing:.14em;
+  text-transform:uppercase;white-space:nowrap}
+.chips{display:flex}
+.chips button{
+  font:400 11.5px/1 var(--sans);padding:6px 9px;background:transparent;
+  border:1px solid var(--line2);border-right:0;color:var(--ink2);cursor:pointer;
+  white-space:nowrap;transition:background .14s,color .14s,border-color .14s;
+  margin-left:-1px;
+}
+.chips button:first-child{margin-left:0}
+.chips button:last-child{border-right:1px solid var(--line2)}
+.chips button:hover{background:var(--accsoft);color:var(--acc);z-index:1}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#FFF;
+  font-weight:500;z-index:2;position:relative}
+input[type=search]{
+  font:400 12.5px/1 var(--sans);padding:7px 11px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink);outline:none;flex:1 1 100%;
+  min-width:0;transition:border-color .16s;margin-bottom:13px;
+}
+input[type=search]:focus{border-color:var(--acc)}
+input[type=search]::placeholder{color:var(--ink4)}
+.sel{font:400 12px/1 var(--sans);padding:7px 7px;border:1px solid var(--line2);
+  background:var(--card);color:var(--ink);outline:none;cursor:pointer;
+  max-width:138px;margin-bottom:13px}
+.count{font-size:10.5px;color:var(--ink3);white-space:nowrap;
+  display:block;text-align:right;padding:0 2px 12px;letter-spacing:.06em}
+.count b{font-size:15px;color:var(--ink);font-weight:500;margin-right:3px}
+
+/* ---------- 表格 ---------- */
+.tblwrap{margin-top:0;border-top:0;background:var(--card);
+  border-left:1px solid var(--line);border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{
+  position:sticky;top:var(--thstop,152px);z-index:30;
+  font:400 9.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink3);text-align:left;padding:10px 12px;background:var(--card);
+  border-bottom:1px solid var(--line2);white-space:nowrap;
+  box-shadow:0 1px 0 var(--line2);
+}
+thead th.sortable{cursor:pointer;user-select:none;transition:color .14s}
+thead th.sortable:hover{color:var(--acc)}
+thead th .ar{color:var(--acc);font-size:8px;margin-left:2px}
+tbody td{padding:0 12px;height:46px;border-bottom:1px solid var(--line);
+  vertical-align:middle;overflow:hidden}
+tbody tr{transition:background .12s;cursor:pointer}
+tbody tr:hover{background:#FAFAF8}
+tbody tr.open{background:var(--accsoft)}
+tbody tr.open td{border-bottom-color:var(--accsoft)}
+tbody tr.det td{background:#FBFBF9;border-bottom:1px solid var(--line2);
+  height:auto;padding:0;cursor:default}
+tbody tr:last-child td{border-bottom:0}
+
+/* 排名兼分数 */
+.scell{display:flex;align-items:center;gap:9px}
+.rank{font-size:10px;color:var(--ink4);letter-spacing:.02em;width:17px;
+  flex:0 0 17px;text-align:right;font-feature-settings:"tnum" 1}
+.sbox{min-width:0}
+.sval{font-size:20px;line-height:1;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+.sval.hot{color:var(--acc);font-weight:500}
+.sval.cold{color:var(--ink3)}
+.meter{height:2px;background:var(--line);margin-top:5px;width:38px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink4);display:block}
+.meter i.hot{background:var(--acc)}
+
+/* 内容单元 */
+.ti{font-size:12.5px;color:var(--ink);line-height:1.35;font-weight:500;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:10.5px;color:var(--ink3);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gex{font-size:11.5px;color:var(--ink2);line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dt-cell{font-size:11.5px;color:var(--ink);letter-spacing:.01em}
+.dt-cell.none{color:var(--ink4)}
+
+/* 分层 */
+.tier{display:inline-flex;align-items:center;gap:6px;font-size:11px;
+  color:var(--ink2);white-space:nowrap}
+.tier::before{content:"";width:2px;height:13px;display:block;background:var(--ink4)}
+.tier.t1{color:var(--acc);font-weight:600}
+.tier.t1::before{background:var(--acc)}
+.tier.t2::before{background:var(--acc2)}
+.tier.t3::before{background:var(--line2)}
+
+/* 状态标记 */
+.st{display:inline-block;font-size:10px;line-height:1;padding:3px 5px;
+  letter-spacing:.02em;white-space:nowrap;border:1px solid transparent}
+.st.ok{background:var(--accsoft);color:var(--acc);border-color:#D3E4DA}
+.st.warn{background:var(--warnsoft);color:var(--warn);border-color:#EFCFCB}
+.st.mute{background:transparent;color:var(--ink3);border-color:var(--line2)}
+.st.plain{background:transparent;color:var(--ink2);border-color:var(--line2)}
+.st.m{background:var(--accsoft);color:var(--acc);border-color:var(--acc);font-weight:600}
+.st.k{background:var(--accsoft);color:var(--acc);border-color:#D3E4DA}
+.st.l{background:transparent;color:var(--ink2);border-color:var(--line2)}
+.st.u{background:transparent;color:var(--warn);border:1px dashed #D9B7B3}
+.st.x{background:transparent;color:var(--ink4);border-color:var(--line)}
+
+/* 入口 */
+.off{display:flex;flex-direction:column;gap:1px;text-decoration:none;max-width:100%;overflow:hidden}
+.off .k{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4)}
+.off .u{font-size:11px;color:var(--acc2);overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap;border-bottom:1px solid transparent}
+.off:hover .u{border-bottom-color:var(--acc2)}
+.off.none .u{color:var(--ink4);font-style:italic}
+.off.none:hover .u{border-bottom-color:transparent}
+
+/* 维度 */
+.dball{display:inline-flex;align-items:baseline;gap:10px;font-size:10.5px;
+  color:var(--ink3);font-feature-settings:"tnum" 1}
+.dball b{font-size:13px;font-weight:600;color:var(--acc)}
+.dball .rest{letter-spacing:.06em}
+.tel{font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel.no{color:var(--ink4);font-style:italic}
+
+/* 展开面板 */
+.panel{padding:16px 18px 18px;display:grid;
+  grid-template-columns:212px 1fr 1fr;gap:0 26px;align-items:start}
+.panel .span{grid-column:1 / -1}
+.panel .dl{display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+.panel .dl dt{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);padding:4px 0;white-space:nowrap}
+.panel .dl dd{font-size:11.5px;color:var(--ink);padding:4px 0;line-height:1.6;word-break:break-word}
+.panel .dl dd .ctx{color:var(--ink2)}
+.panel .sec-t{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+
+/* 维度横条 */
+.dbar{display:flex;flex-direction:column;gap:7px}
+.dbar .r{display:grid;grid-template-columns:64px 1fr 22px;align-items:center;gap:8px}
+.dbar .n{font-size:10px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .t{height:5px;background:var(--line);position:relative}
+.dbar .t i{position:absolute;left:0;top:0;bottom:0;background:var(--ink4)}
+.dbar .r.x .t i{background:var(--acc)}
+.dbar .v{font-size:11px;color:var(--ink);text-align:right}
+
+.note{margin-top:14px;padding:9px 12px;background:var(--ground);
+  border-left:2px solid var(--acc);font-size:11px;color:var(--ink2);line-height:1.7}
+.note b{color:var(--ink)}
+.note .alert{color:var(--warn);font-weight:600}
+.panel .foot{grid-column:1 / -1;margin-top:16px;padding-top:12px;
+  border-top:1px solid var(--line);display:flex;gap:26px;align-items:baseline;
+  font-size:11px;color:var(--ink2);line-height:1.65}
+.panel .foot .t{flex:0 0 auto;font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink3)}
+.panel .foot .c{flex:1 1 auto}
+a.lk{color:var(--acc2);text-decoration:none;border-bottom:1px solid var(--line2);word-break:break-all}
+a.lk:hover{border-bottom-color:var(--acc2)}
+
+/* 加载更多 */
+.more{padding:14px;text-align:center;border-top:1px solid var(--line)}
+.more button{font:400 11.5px/1 var(--sans);padding:8px 26px;background:var(--card);
+  border:1px solid var(--line2);color:var(--ink2);cursor:pointer;
+  letter-spacing:.08em;transition:all .16s}
+.more button:hover{background:var(--acc);color:#FFF;border-color:var(--acc)}
+.empty{padding:64px 20px;text-align:center;color:var(--ink3);font-size:12px}
+
+/* ---------- 页脚 ---------- */
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line2)}
+footer .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:2px 34px}
+footer .fc{padding-bottom:16px}
+footer .fc h5{font:400 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:7px}
+footer .fc p{font-size:11px;color:var(--ink2);line-height:1.72}
+footer .fc p b{color:var(--ink);font-weight:500}
+footer .sig{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-top:13px;border-top:1px solid var(--line);font-size:10.5px;
+  color:var(--ink3);letter-spacing:.06em}
+
+/* 城市视图 */
+.citygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));
+  gap:0;background:var(--card);margin-top:0}
+.citycard{background:var(--card);padding:14px 15px 13px;cursor:pointer;
+  box-shadow:1px 0 0 var(--line),0 1px 0 var(--line);transition:background .14s}
+.citycard:hover{background:var(--accsoft)}
+.citycard h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+.citycard .row{display:flex;justify-content:space-between;font-size:10.5px;
+  color:var(--ink3);line-height:1.95}
+.citycard .row b{font-size:13px;font-weight:500;color:var(--acc)}
+.citycard .row .mut{color:var(--ink2)}
+.citycard .bar{height:3px;background:#EDEDE8;margin-top:12px;display:flex}
+.citycard .bar i{background:var(--acc);display:block;min-width:1px}
+.citycard .bar i.k{background:var(--acc2);opacity:.4}
+
+.hide{display:none!important}
+
+/* 窄屏 */
+@media(max-width:1280px){
+  thead th.c-dim,tbody td.c-dim{display:none}
+}
+@media(max-width:1080px){
+  .wrap{padding:0 18px}
+  .tools{position:static;top:0}
+  thead th{position:static;box-shadow:none}
+  .kpiwrap{grid-template-columns:1fr}
+  .kpihero{border-right:0;border-bottom:1px solid var(--line2)}
+  .kpihero b{font-size:42px}
+  thead th.c-ex,tbody td.c-ex{display:none}
+  .panel{grid-template-columns:1fr}
+  input[type=search]{width:100%;flex:1 1 100%}
+}
+@media(max-width:760px){
+  nav{gap:18px}
+  .brand .dt{display:none}
+  thead th.c-city,tbody td.c-city{display:none}
+  .kpibar{grid-template-columns:repeat(2,1fr)}
+}
+.dt2{font-variant-numeric:tabular-nums;line-height:1.6;white-space:nowrap}
+.dt2 .dr span{color:var(--ink2);font-size:10.5px;margin-right:5px}
+.dt2 .dr b{font-weight:600}
+.dt2 .dr em{font-style:normal;color:var(--ink2);font-size:11px;opacity:.7}
+.dt2 .due span{font-size:10.5px}
+.dt2 .shut span{color:#c2410c;font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <h1>优刻得 <span>／ 外部合作推广信息源</span></h1>
+      <span class="dt" id="hd-date"></span>
+    </div>
+    <nav>
+      <button data-tab="act" class="on">活动筛选</button>
+      <button data-tab="opc">OPC 园区</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= 活动 ================= -->
+  <section id="view-act">
+    <div class="kpiwrap">
+      <div class="kpihero"><b id="kpi-total">—</b><span>条候选活动</span></div>
+      <div class="kpibar" id="act-kpi"></div>
+    </div>
+    <div class="brief">
+      <span class="lab">读法</span><b>分数是优刻得匹配分</b>——客群匹配 45、产品匹配 25、合作形态 15、声量 10、时点 5。客群优先级是 <b>OPC / FDE &gt; 小 B &gt; 开发者 &gt; 企业 / 高校</b>，
+      参考过往合作案例（观猹大会、iCAN、明道云、PAYATHON、BoHack）拟定，<i>权重待团队校准</i>。不计赞助可达性。
+      <span class="ln">只有<b>整个活动结束</b>（含决赛、结果公布）才下架，报名截止的仍然保留；结束日是今天的当天仍显示。日期列分开写<b>始</b>和<b>终</b>，原页面没给的写「待确认」；报名已过、又查不到结束日的归在<b>结束日待确认</b>。
+      <b>报名</b>指参赛者报名，已截止不代表生态合作窗口关闭；很多活动没写截止日。
+      分数按关键词推算，只用于排序。</span>
+    </div>
+    <div class="tools">
+      <div class="tools-row">
+        <div class="fgroup">
+          <span class="flabel">人群</span>
+          <div class="chips" id="act-seg"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">状态</span>
+          <div class="chips" id="act-status"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">报名</span>
+          <div class="chips" id="act-reg"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">置信</span>
+          <div class="chips" id="act-conf"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">只看</span>
+          <div class="chips" id="act-kpi-filter">
+            <button data-k="cn">国内</button>
+            <button data-k="offline">线下</button>
+            <button data-k="credit">提到算力权益</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">核实</span>
+          <div class="chips" id="act-vg"></div>
+        </div>
+        <input type="search" id="act-q" placeholder="搜标题 / 主办方 / 城市 / 摘要">
+      </div>
+      <span class="count" id="act-count"></span>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th style="width:84px" class="sortable" data-s="sc">排名 · 分 <span class="ar"></span></th>
+          <th style="width:26%">活动 / 主办方</th>
+          <th style="width:30%" class="c-dim">摘要</th>
+          <th style="width:72px" class="c-city">城市</th>
+          <th style="width:118px" class="sortable" data-s="e">开始 / 结束 <span class="ar"></span></th>
+          <th style="width:64px">核实</th>
+          <th style="width:158px" class="c-ex">入口</th>
+        </tr></thead>
+        <tbody id="act-tb"></tbody>
+      </table>
+      <div class="more hide" id="act-more"><button>显示更多</button></div>
+      <div class="empty hide" id="act-empty">没有符合条件的活动</div>
+    </div>
+  </section>
+
+  <!-- ================= 园区 ================= -->
+  <section id="view-opc" class="hide">
+    <div class="kpiwrap">
+      <div class="kpihero"><b id="opc-total">—</b><span>个 OPC 园区 / 社区</span></div>
+      <div class="kpibar" id="opc-kpi"></div>
+    </div>
+    <div class="brief">
+      <span class="lab">读法</span><b>园区分是优刻得匹配分</b>——客群匹配 30、算力需求 30、合作抓手 20、带量能力 10、依据可信 10，<i>权重待团队校准</i>。
+      有算力券、模型券、Token 补贴，或产业本身吃算力的园区排在前面。
+      <span class="ln"><b>别按分数从高到低挨个打。</b>正确顺序是<b>有电话 → 同城有多个主攻 → 才看分数</b>。
+      没有电话且依据页未点名的归在「待核实」。
+      政府官网只能证明「这个园区被认定过」，证明不了它现在还在运营、里面有几个 OPC——这一格只能靠电话。</span>
+    </div>
+    <div class="tools">
+      <div class="tools-row">
+        <div class="fgroup">
+          <span class="flabel">分档</span>
+          <div class="chips" id="opc-play"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">视图</span>
+          <div class="chips" id="opc-view">
+            <button data-v="table" class="on">明细表</button>
+            <button data-v="city">按城市打包</button>
+          </div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">核实</span>
+          <div class="chips" id="opc-vg"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">依据</span>
+          <div class="chips" id="opc-ev"></div>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">电话</span>
+          <div class="chips" id="opc-tel">
+            <button data-k="has">有</button>
+            <button data-k="no">无</button>
+          </div>
+        </div>
+        <select class="sel" id="opc-prov"><option value="">全部省份</option></select>
+        <input type="search" id="opc-q" placeholder="搜园区名 / 地址 / 产业方向">
+      </div>
+      <span class="count" id="opc-count"></span>
+    </div>
+
+    <div id="opc-tableview">
+      <div class="tblwrap">
+        <table>
+          <thead><tr>
+            <th style="width:84px" class="sortable" data-s="sc">排名 · 分 <span class="ar"></span></th>
+            <th style="width:58px">分档</th>
+            <th style="width:24%">园区 / 地址</th>
+            <th style="width:24%" class="c-dim">产业方向</th>
+            <th style="width:78px" class="c-city">城市</th>
+            <th style="width:72px" class="c-dim" title="客群匹配 / 算力需求 / 合作抓手 / 带量能力 / 依据可信">五维</th>
+            <th style="width:132px" class="c-ex">联系电话</th>
+            <th style="width:80px">依据</th>
+          </tr></thead>
+          <tbody id="opc-tb"></tbody>
+        </table>
+        <div class="more hide" id="opc-more"><button>显示更多</button></div>
+        <div class="empty hide" id="opc-empty">没有符合条件的园区</div>
+      </div>
+    </div>
+
+    <div id="opc-cityview" class="hide">
+      <div class="citygrid" id="opc-citygrid"></div>
+      <div class="more hide" id="opc-citymore"><button>显示更多城市</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fgrid">
+      <div class="fc">
+        <h5>口径</h5>
+        <p>活动按<b>优刻得匹配分</b>排序（客群、产品、合作形态、声量、时点五项，客群权重最高），
+          园区按客群、算力需求、合作抓手、带量、依据<b>五项</b>评分，满分都是 100。分数只做排序，不做准入。</p>
+      </div>
+      <div class="fc">
+        <h5>可信度</h5>
+        <p>每条都抓过官网，抓不到记「反爬 / 已失效」而不是硬凑。
+          <b>「已验证」指页面 200 且正文含活动名</b>；「待复核」是 200 但正文查不到标题关键词，
+          需要人眼看一眼。园区侧同理：<b>「点名」才算真凭据</b>，一页认定一批的只算共享页。</p>
+      </div>
+      <div class="fc">
+        <h5>下一步</h5>
+        <p>活动先看<b>未结束且匹配分 ≥70</b> 的，再逐条核对<b>结束日待确认</b>里的高分项；
+          园区先筛<b>点名 + 有电话</b>（<span id="ft-np"></span> 个）再分城市。</p>
+      </div>
+    </div>
+    <div class="sig">
+      <span>优刻得 ／ 外部合作推广信息源 · 数据更新于 <span id="ft-date"></span></span>
+      <span id="fcount"></span>
+    </div>
+  </footer>
+
+</main>
+
+<script src="dashboard_data.js"></script>
+<script src="status.js"></script>
+<script src="ucloud_act.js"></script>
+<script src="ucloud_opc.js"></script>
+
+<script>
+(function(){
+"use strict";
+var META = window.META, ACT = window.ACT_U || window.ACT, OPC = window.OPC_U || window.OPC;
+if(window.OPC_U_META) META.opc=Object.assign({},META.opc,window.OPC_U_META);
+var DIMS_A = META.act.dims, DIMS_O = META.opc.dims;
+var NOW=new Date();
+var TODAY=NOW.getFullYear()+'-'+('0'+(NOW.getMonth()+1)).slice(-2)+'-'+('0'+NOW.getDate()).slice(-2);
+ACT.forEach(function(a){a.status=actStatus(a,TODAY);a.reg=regState(a,TODAY);});
+// 已结束的活动不进页面；按打开当天判断，不依赖数据生成日期
+ACT=ACT.filter(function(a){return a.status!=='expired';});
+function isLive(a){return a.status==='live'||a.status==='endsToday';}
+function isToday(a){return a.status==='endsToday'||a.due===TODAY;}
+// 地名统一写法
+var CN_NAME={'香港':'中国香港','澳门':'中国澳门','台湾':'中国台湾'};
+function cnName(s){return CN_NAME[s]||s;}
+ACT.forEach(function(a){a.c=cnName(a.c);});
+OPC.forEach(function(o){o.p=cnName(o.p);o.c=cnName(o.c);});
+Object.keys(CN_NAME).forEach(function(k){
+  if(META.opc.prov && META.opc.prov[k]!=null){META.opc.prov[CN_NAME[k]]=META.opc.prov[k];delete META.opc.prov[k];}
+});
+var BUILT=(window.ACT_U_META||{}).built||'未知';
+document.getElementById('hd-date').textContent='更新于 '+BUILT;
+document.getElementById('ft-date').textContent=BUILT;
+document.getElementById('ft-np').textContent=META.opc.namedPhone||0;
+function dateCell(a){
+  // 跨年的日期带上年份，避免 01-09 被看成今年
+  function f(d){return esc(d.slice(0,4)===TODAY.slice(0,4)?d.slice(5):d);}
+  function row(k,v,none){return '<div class="dr"><span>'+k+'</span>'+(v?'<b>'+f(v)+'</b>':'<em>'+(none||'待确认')+'</em>')+'</div>';}
+  var h=row('始',a.s,a.ongoing&&'随时认领')+row('终',a.e,a.ongoing&&'长期开放');
+  // 活动还没结束但参赛报名已关，要一眼看出来
+  if(a.status!=='expired' && a.reg==='closed') h+='<div class="dr due shut"><span>'+(a.due&&a.due<TODAY?'报名已于 '+f(a.due)+' 截止':'报名已截止')+'</span></div>';
+  else if(a.due===TODAY) h+='<div class="dr due shut"><span>报名今天截止</span></div>';
+  else if(a.due && a.due!==a.e) h+='<div class="dr due"><span>报名截止 '+f(a.due)+'</span></div>';
+  return '<div class="dt2">'+h+'</div>';
+}
+function tags(x){
+  var h='';
+  if(x.seg && x.seg!=='未识别') h+='<span class="st '+(x.seg==='OPC / FDE'?'ok':'plain')+'">'+esc(x.seg)+'</span> ';
+  if(x.credit||x.policy) h+='<span class="st plain">'+(x.policy?'有算力政策':'提到算力权益')+'</span> ';
+  if(x.rival) h+='<span class="st warn" title="主办或材料里出现其他云厂商，合作前先问排他">友商</span>';
+  return h?'<div class="sub">'+h+'</div>':'';
+}
+
+/* ---------- 工具函数 ---------- */
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function $(id){return document.getElementById(id);}
+function fmtPhone(p){
+  if(!p) return '';
+  return p.replace(/\s*[；;]\s*/g,' / ').replace(/\s{2,}/g,' ');
+}
+function scCls(v){ return v>=85?'hot':(v<60?'cold':''); }
+function dbar(vals,dims){
+  var h='<div class="dbar">';
+  for(var i=0;i<vals.length;i++){
+    var v=vals[i]||1, w=(v/5*100).toFixed(0);
+    h+='<div class="r'+(i<2?' x':'')+'">'
+      +'<span class="n" title="'+esc(dims[i])+'">'+esc(dims[i])+'</span>'
+      +'<span class="t"><i style="width:'+w+'%"></i></span>'
+      +'<span class="v">'+v+'</span></div>';
+  }
+  return h+'</div>';
+}
+function pad2(n){ return n<10?'0'+n:String(n); }
+
+/* ---------- Tab ---------- */
+function setTab(name,noscroll){
+  document.querySelectorAll('nav button').forEach(function(x){
+    x.classList.toggle('on',x.dataset.tab===name);
+  });
+  $('view-act').classList.toggle('hide',name!=='act');
+  $('view-opc').classList.toggle('hide',name!=='opc');
+  if(!noscroll) window.scrollTo({top:0,behavior:'smooth'});
+  syncStickyTop();
+}
+
+function syncStickyTop(){
+  var view=document.getElementById('view-act').classList.contains('hide')
+    ? document.getElementById('view-opc') : document.getElementById('view-act');
+  var tools=view?view.querySelector('.tools'):null;
+  var hdr=document.querySelector('header');
+  if(!tools||!hdr) return;
+  var top=0;
+  if(getComputedStyle(tools).position==='sticky'){
+    top=Math.round(hdr.getBoundingClientRect().height
+                  +tools.getBoundingClientRect().height);
+  }
+  var cur=document.documentElement.style.getPropertyValue('--thstop');
+  if(cur!==top+'px') document.documentElement.style.setProperty('--thstop',top+'px');
+}
+window.addEventListener('resize',syncStickyTop);
+if(window.ResizeObserver){
+  var ro=new ResizeObserver(syncStickyTop);
+  document.querySelectorAll('.tools').forEach(function(t){ro.observe(t);});
+  ro.observe(document.querySelector('header'));
+}
+syncStickyTop();
+setTimeout(syncStickyTop,300);
+
+document.querySelectorAll('nav button').forEach(function(b){
+  b.onclick=function(){
+    setTab(b.dataset.tab);
+    if(history.replaceState) history.replaceState(null,'','#'+b.dataset.tab);
+  };
+});
+if(location.hash.indexOf('#opc')===0) setTab('opc',true);
+
+/* =====================================================
+   活动看板
+   ===================================================== */
+var A_CONF={high:{t:'high',c:'ok'},mid:{t:'mid',c:'plain'},low:{t:'low',c:'warn'}};
+var V_G={
+  ok:{t:'已验证',c:'ok'},
+  weak:{t:'弱依据',c:'plain'},
+  suspect:{t:'待复核',c:'plain'},
+  blocked:{t:'反爬',c:'mute'},
+  dead:{t:'已失效',c:'warn'},
+  unreachable:{t:'无响应',c:'mute'},
+  noevi:{t:'无依据',c:'mute'},
+  '':{t:'未核实',c:'mute'}
+};
+var V_K={site:'官网',mp:'公众号',form:'表单','':''};
+
+var actState={reg:'',seg:'',conf:'',vg:'',k:'',q:'',status:'live',sort:'sc',desc:true,limit:40};
+
+(function(){
+  function n(f){return ACT.filter(f).length;}
+  $('kpi-total').textContent=ACT.length;
+  var fc=$('fcount');
+  if(fc) fc.textContent=ACT.length+' 条活动（去重后） · '+META.opc.total+' 个园区';
+  var live=isLive;
+  var kp=[
+    ['未结束',n(live),'k-acc'],
+    ['未结束 · 国内',n(function(a){return live(a)&&!a.overseas;}),''],
+    ['未结束 · 国内线下',n(function(a){return live(a)&&!a.overseas&&/线下/.test(a.m||'');}),''],
+    ['未结束 · 国内还能报名',n(function(a){return live(a)&&!a.overseas&&a.reg==='open';}),'k-acc'],
+    ['匹配分 ≥70',n(function(a){return live(a)&&a.sc>=70;}),'k-acc'],
+    ['今天截止 / 结束',n(isToday),'k-warn'],
+    ['结束日待确认',n(function(a){return a.status==='nodate';}),'k-warn']
+  ];
+  $('act-kpi').innerHTML=kp.map(function(x){
+    return '<div class="'+x[2]+'"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';
+  }).join('');
+})();
+
+function mkChips(el,items,key,state,onchange){
+  el.innerHTML=items.map(function(x){
+    return '<button data-v="'+x.v+'"'+(state[key]===x.v?' class="on"':'')+'>'+x.t+'</button>';
+  }).join('');
+  el.querySelectorAll('button').forEach(function(b){
+    b.onclick=function(){
+      state[key]=(state[key]===b.dataset.v?'':b.dataset.v);
+      el.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      if(state[key]) b.classList.add('on');
+      state.limit=40;
+      onchange();
+    };
+  });
+}
+mkChips($('act-status'),[
+  {v:'',t:'全部'},{v:'live',t:'未结束'},{v:'today',t:'今天截止 / 结束'},
+  {v:'nodate',t:'结束日待确认'}
+],'status',actState,function(){renderAct();});
+mkChips($('act-seg'),[
+  {v:'',t:'全部'},{v:'OPC / FDE',t:'OPC / FDE'},{v:'小B',t:'小 B'},
+  {v:'开发者',t:'开发者'},{v:'企业/高校',t:'企业 / 高校'},{v:'未识别',t:'未识别'}
+],'seg',actState,function(){renderAct();});
+mkChips($('act-reg'),[
+  {v:'',t:'全部'},{v:'open',t:'还能报名'},{v:'closed',t:'已截止'},{v:'unknown',t:'未写截止日'}
+],'reg',actState,function(){renderAct();});
+mkChips($('act-conf'),[
+  {v:'',t:'全部'},{v:'high',t:'high'},{v:'mid',t:'mid'},{v:'low',t:'low'}
+],'conf',actState,function(){renderAct();});
+if(META.act.verify && Object.keys(META.act.verify).length){
+  mkChips($('act-vg'),[
+    {v:'',t:'全部'},{v:'ok',t:'已验证'},{v:'dead',t:'已失效'},
+    {v:'suspect',t:'待复核'},{v:'blocked',t:'反爬'}
+  ],'vg',actState,function(){renderAct();});
+}else{
+  $('act-vg').innerHTML='<button class="on" disabled style="cursor:default">尚未核实</button>';
+}
+
+var kpiBtns=document.querySelectorAll('#act-kpi-filter button');
+kpiBtns.forEach(function(b){
+  b.onclick=function(){
+    var v=b.dataset.k;
+    if(actState.k===v){actState.k='';b.classList.remove('on');}
+    else{actState.k=v;kpiBtns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');}
+    actState.limit=40;renderAct();
+  };
+});
+
+$('act-q').addEventListener('input',function(){
+  actState.q=this.value.trim().toLowerCase();actState.limit=40;renderAct();
+});
+
+var ths=document.querySelectorAll('#view-act th.sortable');
+ths.forEach(function(th){
+  th.onclick=function(){
+    var f=th.dataset.s;
+    if(actState.sort===f) actState.desc=!actState.desc;
+    else{actState.sort=f;actState.desc=true;}
+    ths.forEach(function(x){x.querySelector('.ar').textContent='';});
+    th.querySelector('.ar').textContent=actState.desc?'▼':'▲';
+    renderAct();
+  };
+});
+
+function actFilter(){
+  return ACT.filter(function(a){
+    if(actState.seg && a.seg!==actState.seg) return false;
+    if(actState.reg && a.reg!==actState.reg) return false;
+    if(actState.conf && a.cf!==actState.conf) return false;
+    if(actState.vg && a.vg!==actState.vg) return false;
+    if(actState.status==='live' && !isLive(a)) return false;
+    if(actState.status==='today' && !isToday(a)) return false;
+    if(actState.status==='nodate' && a.status!=='nodate') return false;
+    if(actState.k==='cn' && a.overseas) return false;
+    if(actState.k==='offline' && !/线下/.test(a.m||'')) return false;
+    if(actState.k==='credit' && !a.credit) return false;
+    if(actState.q){
+      var s=(a.t+' '+a.o+' '+a.c+' '+a.g+' '+a.src).toLowerCase();
+      if(s.indexOf(actState.q)<0) return false;
+    }
+    return true;
+  });
+}
+
+function renderAct(){
+  var rows=actFilter();
+  rows.sort(function(x,y){
+    var a=actState.sort==='e'?(x.s||x.e||x.due||'9999'):x.sc, b=actState.sort==='e'?(y.s||y.e||y.due||'9999'):y.sc;
+    if(actState.sort==='e') return actState.desc? (a<b?1:a>b?-1:0) : (a>b?1:a<b?-1:0);
+    return actState.desc? b-a : a-b;
+  });
+  $('act-count').innerHTML='<b>'+rows.length+'</b> 条';
+
+  var show=rows.slice(0,actState.limit);
+  var h='';
+  show.forEach(function(a,i){
+    var vg=V_G[a.vg]||V_G[''];
+    var dt=dateCell(a);
+    var cls=scCls(a.sc);
+    var pct=Math.max(2,Math.min(100,a.sc));
+
+    var offHtml='<span class="off none"><span class="k">入口</span><span class="u">未找到</span></span>';
+    if(a.vo){
+      offHtml='<a class="off" href="'+esc(a.vo)+'" target="_blank" rel="noopener" '
+        +'title="'+esc(V_K[a.vk]||'')+'：'+esc(a.vo)+'">'
+        +'<span class="k">'+(V_K[a.vk]||'')+'</span>'
+        +'<span class="u">'+esc(a.vo.replace(/^https?:\/\//,'').slice(0,30))+'</span></a>';
+    }else if(a.ru){
+      offHtml='<a class="off" href="'+esc(a.ru)+'" target="_blank" rel="noopener" '
+        +'title="报名页：'+esc(a.ru)+'"><span class="k">报名</span>'
+        +'<span class="u">'+esc(a.ru.replace(/^https?:\/\//,'').slice(0,30))+'</span></a>';
+    }
+    h+='<tr data-i="'+i+'">'
+      +'<td><div class="scell">'
+        +'<span class="rank">'+pad2(i+1)+'</span>'
+        +'<div class="sbox"><div class="sval '+cls+'">'+a.sc.toFixed(0)+'</div>'
+        +'<div class="meter"><i class="'+cls+'" style="width:'+pct+'%"></i></div></div>'
+      +'</div></td>'
+      +'<td><div class="ti" title="'+esc(a.t)+'">'+esc(a.t)+'</div>'
+        +(a.o?'<div class="sub">'+esc(a.o)+'</div>':'')
+        +(a.dup>1?'<div class="sub">多来源：'+esc(a.srcs.join(' / '))+'</div>':'')+tags(a)+'</td>'
+      +'<td class="c-dim"><div class="gex" title="'+esc(a.g)+'">'+esc(a.g||'—')+'</div></td>'
+      +'<td class="c-city dt-cell'+(a.c?'':' none')+'">'+esc(a.c||'—')+'</td>'
+      +'<td class="dt-cell">'+dt+'</td>'
+      +'<td><span class="st '+vg.c+'" title="'+esc(a.vn||'')+'">'+vg.t+'</span>'
+        +(a.cf==='low'?' <span class="st warn" title="摘要不足 15 字，机器分不可采信">low</span>':'')+'</td>'
+      +'<td class="c-ex">'+offHtml+'</td>'
+      +'</tr>';
+  });
+  $('act-tb').innerHTML=h;
+  $('act-empty').classList.toggle('hide',rows.length>0);
+  $('act-more').classList.toggle('hide',rows.length<=actState.limit);
+
+  $('act-tb').querySelectorAll('tr').forEach(function(tr){
+    tr.onclick=function(){
+      var i=+tr.dataset.i, a=show[i];
+      if(tr.nextElementSibling && tr.nextElementSibling.classList.contains('det')){
+        tr.nextElementSibling.remove();tr.classList.remove('open');return;
+      }
+      document.querySelectorAll('#act-tb tr.det').forEach(function(x){x.remove();});
+      document.querySelectorAll('#act-tb tr.open').forEach(function(x){x.classList.remove('open');});
+      tr.classList.add('open');
+      var dr=document.createElement('tr');
+      dr.className='det';
+      dr.innerHTML='<td colspan="7"><div class="panel">'
+        +'<div>'
+          +'<div class="sec-t">优刻得匹配 · 45/25/15/10/5</div>'
+          +dbar(a.pm,['客群匹配','产品匹配','合作形态','声量','时点窗口'])
+          +'<div style="font-size:11px;color:var(--ink2);margin-top:8px">原通用分 '+(a.sc0!=null?a.sc0.toFixed(1):'—')+(a.overseas?' · 判为海外，匹配分已打 6 折':'')+'</div>'
+        +'</div>'
+        +'<div>'
+          +'<div class="sec-t">事实</div>'
+          +'<dl class="dl">'
+          +'<dt>时间</dt><dd>'+(a.s||a.e?esc(a.s||'—')+(a.e&&a.e!==a.s?' → '+esc(a.e):''):'活动日期待确认')+'</dd>'
+          +(a.due?'<dt>报名截止</dt><dd>'+esc(a.due)+'</dd>':'')
+          +(a.conflict?'<dt>注意</dt><dd>'+esc(a.conflict)+'</dd>':'')
+          +(a.dateChecked?'<dt>日期核实</dt><dd>'+esc(a.dateChecked)+(a.ref?' · <a class="lk" href="'+esc(a.ref)+'" target="_blank" rel="noopener">依据页面</a>':'')+'</dd>':'')
+          +'<dt>城市</dt><dd>'+esc(a.c||'—')+(a.m?' · '+esc(a.m):'')+'</dd>'
+          +'<dt>主办方</dt><dd>'+esc(a.o||'—')+'</dd>'
+          +'<dt>来源</dt><dd>'+esc(a.src)+(a.u?' · <a class="lk" href="'+esc(a.u)+'" target="_blank" rel="noopener">聚合页</a>':'')+'</dd>'
+          +'<dt>官网</dt><dd>'+(a.vo?'<a class="lk" href="'+esc(a.vo)+'" target="_blank" rel="noopener">'+esc(a.vo.replace(/^https?:\/\//,''))+'</a> <span class="st plain">'+(V_K[a.vk]||'')+'</span>':'（未抓到，见聚合页）')+'</dd>'
+          +'<dt>报名</dt><dd>'+(a.ru?'<a class="lk" href="'+esc(a.ru)+'" target="_blank" rel="noopener">'+esc(a.ru.replace(/^https?:\/\//,'').slice(0,58))+'</a>':'—')+'</dd>'
+          +'</dl>'
+        +'</div>'
+        +'<div>'
+          +'<div class="sec-t">摘要</div>'
+          +'<div class="ctx" style="font-size:11.5px;color:var(--ink2);line-height:1.7">'+esc(a.g||'（源未提供摘要）')+'</div>'
+          +'<div class="sec-t" style="margin-top:14px">核实</div>'
+          +'<div style="font-size:11.5px;color:var(--ink);line-height:1.7">'+esc((V_G[a.vg]||V_G['']).t)
+            +(a.vs?' · HTTP '+a.vs:'')
+            +(a.vm!==null&&a.vm!==undefined?' · 内容命中 '+Math.round(a.vm*100)+'%':'')
+            +(a.vn?' · '+esc(a.vn):'')+'</div>'
+        +'</div>'
+        +'<div class="foot"><span class="t">判定</span><span class="c">机器分 <b>'+a.sc.toFixed(1)+'</b>（'+a.cf+' 置信）。'
+        +(a.cf==='low'?'摘要信息不足，此分不可采信，须读原文后人工重打。':'匹配分按关键词推算，仅用于排序，跟进前请人工判断。')
+        +(a.vg==='dead'?'　<span class="alert">此链接已失效</span>——活动可能已下架或改期，需重新找官方入口。':'')
+        +(a.vg==='blocked'?'　被目标站反爬拦截，页面可能仍存在，需人工打开确认。':'')
+        +'</span></div>'
+        +'</div></td>';
+      tr.parentNode.insertBefore(dr,tr.nextSibling);
+    };
+  });
+}
+$('act-more').querySelector('button').onclick=function(){
+  actState.limit+=60;renderAct();
+};
+renderAct();
+
+/* =====================================================
+   园区看板
+   ===================================================== */
+var O_PLAY={
+  '主攻园区':{c:'m',t:'主攻'},'重点跟进':{c:'k',t:'重点'},'轻量试水':{c:'l',t:'轻量'},
+  '待核实':{c:'u',t:'待核'},'暂不投入':{c:'x',t:'不投'}
+};
+var opcState={play:'',prov:'',tel:'',vg:'',ev:'',q:'',sort:'sc',desc:true,limit:40,climit:60,view:'table'};
+
+(function(){
+  $('opc-total').textContent=META.opc.total;
+  var p=META.opc.plays, v=META.opc.verify||{};
+  var kp=[
+    ['主攻园区',p['主攻园区']||0,'k-acc'],
+    ['重点跟进',p['重点跟进']||0,''],
+    ['轻量试水',p['轻量试水']||0,'k-mute'],
+    ['待核实',p['待核实']||0,'k-warn'],
+    ['有直拨电话',META.opc.phone,'k-acc'],
+    ['政策链接有效',v.ok||0,''],
+    ['依据页点名',META.opc.named||0,'k-acc'],
+    ['失效 / 无依据',(v.dead||0)+(v.noevi||0),'k-warn']
+  ];
+  $('opc-kpi').innerHTML=kp.map(function(x){
+    return '<div class="'+x[2]+'"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>';
+  }).join('');
+})();
+
+mkChips($('opc-play'),[
+  {v:'',t:'全部'},{v:'主攻园区',t:'主攻'},{v:'重点跟进',t:'重点'},
+  {v:'轻量试水',t:'轻量'},{v:'待核实',t:'待核实'},{v:'暂不投入',t:'不投'}
+],'play',opcState,opcRefresh);
+
+mkChips($('opc-tel'),[{v:'',t:'全部'},{v:'has',t:'有'},{v:'no',t:'无'}],
+  'tel',opcState,opcRefresh);
+
+if(META.opc.verify && Object.keys(META.opc.verify).length){
+  mkChips($('opc-vg'),[
+    {v:'',t:'全部'},{v:'ok',t:'已验证'},{v:'weak',t:'弱依据'},
+    {v:'dead',t:'已失效'},{v:'blocked',t:'反爬'},{v:'noevi',t:'无依据'}
+  ],'vg',opcState,opcRefresh);
+}else{
+  $('opc-vg').innerHTML='<button class="on" disabled style="cursor:default">尚未核实</button>';
+}
+
+mkChips($('opc-ev'),[
+  {v:'',t:'全部'},{v:'named',t:'点名'},{v:'shared',t:'共享页'},{v:'none',t:'无'}
+],'ev',opcState,opcRefresh);
+
+(function(){
+  var provs=Object.keys(META.opc.prov);
+  $('opc-prov').innerHTML='<option value="">全部省份</option>'+provs.map(function(p){
+    return '<option value="'+esc(p)+'">'+esc(p)+'（'+META.opc.prov[p]+'）</option>';
+  }).join('');
+  $('opc-prov').onchange=function(){opcState.prov=this.value;opcState.limit=40;opcRefresh();};
+})();
+
+function syncView(){
+  var isT=opcState.view==='table';
+  $('opc-tableview').classList.toggle('hide',!isT);
+  $('opc-cityview').classList.toggle('hide',isT);
+  document.querySelectorAll('#opc-view button').forEach(function(b){
+    b.classList.toggle('on',b.dataset.v===opcState.view);
+  });
+}
+function opcRefresh(){
+  if(opcState.view==='city') renderCity(); else renderOpc();
+}
+document.querySelectorAll('#opc-view button').forEach(function(b){
+  b.onclick=function(){opcState.view=b.dataset.v;syncView();opcRefresh();};
+});
+
+$('opc-q').addEventListener('input',function(){
+  opcState.q=this.value.trim().toLowerCase();opcState.limit=40;opcRefresh();
+});
+document.querySelectorAll('#view-opc th.sortable').forEach(function(th){
+  th.onclick=function(){
+    var f=th.dataset.s;
+    if(opcState.sort===f) opcState.desc=!opcState.desc;
+    else{opcState.sort=f;opcState.desc=true;}
+    document.querySelectorAll('#view-opc th.sortable .ar').forEach(function(x){x.textContent='';});
+    th.querySelector('.ar').textContent=opcState.desc?'▼':'▲';
+    renderOpc();
+  };
+});
+
+function opcFilter(){
+  return OPC.filter(function(o){
+    if(opcState.play && o.pl!==opcState.play) return false;
+    if(opcState.prov && o.p!==opcState.prov) return false;
+    if(opcState.tel==='has' && !o.ph) return false;
+    if(opcState.tel==='no' && o.ph) return false;
+    if(opcState.vg && o.vg!==opcState.vg) return false;
+    if(opcState.ev==='named' && !o.nm) return false;
+    if(opcState.ev==='shared' && !(o.sh && !o.nm)) return false;
+    if(opcState.ev==='none' && (o.nm||o.sh)) return false;
+    if(opcState.q){
+      var s=(o.n+' '+o.a+' '+o.i+' '+o.c+' '+o.d0).toLowerCase();
+      if(s.indexOf(opcState.q)<0) return false;
+    }
+    return true;
+  });
+}
+
+function renderOpc(){
+  if(opcState.view!=='table') return;
+  var rows=opcFilter();
+  rows.sort(function(x,y){return opcState.desc? y.sc-x.sc : x.sc-y.sc;});
+  $('opc-count').innerHTML='<b>'+rows.length+'</b> 个';
+
+  var show=rows.slice(0,opcState.limit), h='';
+  show.forEach(function(o,i){
+    var pl=O_PLAY[o.pl]||{c:'x',t:o.pl};
+    var cls=scCls(o.sc);
+    var pct=Math.max(2,Math.min(100,o.sc));
+    var tel=o.ph?('<div class="tel" title="'+esc(o.ph)+'">'+esc(fmtPhone(o.ph))+'</div>')
+               :'<div class="tel no">'+(o.ct?'有联系人':'无')+'</div>';
+    var ev;
+    if(o.nm) ev='<span class="st ok" title="依据页上真的写了「'+esc(o.n)+'」——最硬的证据">点名</span>';
+    else if(o.sh) ev='<span class="st plain" title="依据来自「一页列一批」的共享页">共享页</span>';
+    else if(o.vg==='ok'||o.vg==='weak') ev='<span class="st plain" title="页面提到 OPC，但没点名本园区">仅OPC</span>';
+    else {var g=V_G[o.vg]||V_G[''];ev='<span class="st '+g.c+'">'+g.t+'</span>';}
+
+    h+='<tr data-i="'+i+'">'
+      +'<td><div class="scell">'
+        +'<span class="rank">'+pad2(i+1)+'</span>'
+        +'<div class="sbox"><div class="sval '+cls+'">'+o.sc.toFixed(0)+'</div>'
+        +'<div class="meter"><i class="'+cls+'" style="width:'+pct+'%"></i></div></div>'
+      +'</div></td>'
+      +'<td><span class="st '+pl.c+'">'+pl.t+'</span></td>'
+      +'<td><div class="ti" title="'+esc(o.n)+'">'+esc(o.n)+'</div>'
+        +'<div class="sub">'+esc(o.a||o.d0||'')+'</div>'+tags(o)+'</td>'
+      +'<td class="c-dim"><div class="gex" title="'+esc(o.i)+'">'+esc(o.i||'—')+'</div></td>'
+      +'<td class="c-city dt-cell">'+esc(o.c)+'</td>'
+      +'<td class="c-dim"><span class="dball" title="'+esc(o.d.map(function(v,k){return DIMS_O[k]+' '+v;}).join(' / '))+'">'
+        +'<b>'+o.d[0]+'</b>'
+        +'<span class="rest">'+o.d.slice(1).join(' ')+'</span></span></td>'
+      +'<td class="c-ex">'+tel+'</td>'
+      +'<td>'+ev+'</td>'
+      +'</tr>';
+  });
+  $('opc-tb').innerHTML=h;
+  $('opc-empty').classList.toggle('hide',rows.length>0);
+  $('opc-more').classList.toggle('hide',rows.length<=opcState.limit);
+
+  $('opc-tb').querySelectorAll('tr').forEach(function(tr){
+    tr.onclick=function(){
+      var o=show[+tr.dataset.i];
+      if(tr.nextElementSibling && tr.nextElementSibling.classList.contains('det')){
+        tr.nextElementSibling.remove();tr.classList.remove('open');return;
+      }
+      document.querySelectorAll('#opc-tb tr.det').forEach(function(x){x.remove();});
+      document.querySelectorAll('#opc-tb tr.open').forEach(function(x){x.classList.remove('open');});
+      tr.classList.add('open');
+      var dr=document.createElement('tr');
+      dr.className='det';
+      dr.innerHTML='<td colspan="8"><div class="panel">'
+        +'<div>'
+          +'<div class="sec-t">优刻得匹配 · '+META.opc.weights.join('/')+'</div>'
+          +dbar(o.d,DIMS_O)
+        +'</div>'
+        +'<div>'
+          +'<div class="sec-t">事实</div>'
+          +'<dl class="dl">'
+          +'<dt>位置</dt><dd>'+esc(o.p)+' / '+esc(o.c)+' / '+esc(o.d0)+'</dd>'
+          +'<dt>地址</dt><dd>'+esc(o.a||'—')+'</dd>'
+          +'<dt>产业</dt><dd class="ctx">'+esc(o.i||'—')+'</dd>'
+          +'<dt>算力</dt><dd>'+esc(o.cp||'（未说明，需电话核实）')+'</dd>'
+          +'<dt>联系</dt><dd>'+esc(o.ct||'—')+(o.ph?' · '+esc(fmtPhone(o.ph)):'')+'</dd>'
+          +'<dt>依据</dt><dd>'+((o.po&&o.po.length)?
+              o.po.map(function(u){
+                return '<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">'
+                  +esc(u.replace(/^https?:\/\//,'').slice(0,52))+'</a>';
+              }).join('<br>'):'（无）')
+            +'</dd>'
+          +'<dt>目录</dt><dd><a class="lk" href="'+esc(o.u)+'" target="_blank" rel="noopener">opc.community</a></dd>'
+          +'</dl>'
+        +'</div>'
+        +'<div>'
+          +'<div class="sec-t">简介</div>'
+          +'<div class="ctx" style="font-size:11.5px;color:var(--ink2);line-height:1.7">'+esc(o.g||'—')+'</div>'
+          +'<div class="sec-t" style="margin-top:14px">核实</div>'
+          +'<div style="font-size:11.5px;color:var(--ink);line-height:1.7">'+esc((V_G[o.vg]||V_G['']).t)
+            +(o.gov?' · <span class="st ok">政府官网依据</span>':'')
+            +(o.nm?' · <b>依据页点名本园区</b>':(o.sh?' · 依据页为「一页列一批」共享页，未点名本园区':''))
+            +(o.vm!==null&&o.vm!==undefined?' · 内容命中 '+Math.round(o.vm*100)+'%':'')
+            +'</div>'
+        +'</div>'
+        +'<div class="foot"><span class="t">打法</span><span class="c"><b>'+esc(o.pl)+'</b>（'+o.sc.toFixed(1)+' 分'
+          +(o.un?'，'+o.un+' 个维度信息缺失':'')+'）　'+esc(o.ac||'')+'</span></div>'
+        +'</div></td>';
+      tr.parentNode.insertBefore(dr,tr.nextSibling);
+    };
+  });
+}
+$('opc-more').querySelector('button').onclick=function(){
+  opcState.limit+=60;renderOpc();
+};
+
+/* 城市打包视图 */
+function renderCity(){
+  var rows=opcFilter();
+  var by={};
+  rows.forEach(function(o){
+    var c=o.c||'未知';
+    if(!by[c]) by[c]={c:c,p:o.p,n:0,m:0,k:0,u:0,tel:0,sc:0,sum:0};
+    by[c].n++;
+    if(o.pl==='主攻园区'){by[c].m++;by[c].sum+=o.sc;}
+    else if(o.pl==='重点跟进'){by[c].k++;}
+    else if(o.pl==='待核实'){by[c].u++;}
+    if(o.ph) by[c].tel++;
+    if(o.sc>by[c].sc) by[c].sc=o.sc;
+  });
+  var arr=Object.keys(by).map(function(k){return by[k];});
+  arr.sort(function(a,b){
+    if(b.m!==a.m) return b.m-a.m;
+    return (b.k+b.m)-(a.k+a.m);
+  });
+  var max=Math.max.apply(null,arr.map(function(x){return x.n;}))||1;
+  $('opc-count').innerHTML=arr.length+' 个城市 · <b>'+rows.length+'</b> 个园区';
+  var show=arr.slice(0,opcState.climit);
+  $('opc-citygrid').innerHTML=show.map(function(x){
+    var wm=(x.m/max*100).toFixed(1), wk=(x.k/max*100).toFixed(1);
+    return '<div class="citycard" data-city="'+esc(x.c)+'">'
+      +'<h4>'+esc(x.c)+'</h4>'
+      +'<div class="row"><span>主攻</span><b>'+x.m+'</b></div>'
+      +'<div class="row"><span>重点</span><span class="mut">'+x.k+'</span></div>'
+      +'<div class="row"><span>待核实</span><span class="mut">'+x.u+'</span></div>'
+      +'<div class="row"><span>有电话</span><span class="mut">'+x.tel+' / '+x.n+'</span></div>'
+      +'<div class="bar"><i style="width:'+wm+'%"></i><i class="k" style="width:'+wk+'%"></i></div>'
+      +'</div>';
+  }).join('');
+  $('opc-citygrid').querySelectorAll('.citycard').forEach(function(card){
+    card.onclick=function(){
+      var c=card.dataset.city;
+      $('opc-q').value=c;
+      opcState.q=c.toLowerCase();
+      opcState.view='table';syncView();opcState.limit=40;renderOpc();
+    };
+  });
+  var cm=$('opc-citymore');
+  if(arr.length>show.length){
+    cm.classList.remove('hide');
+    cm.querySelector('button').textContent='显示更多城市 · 还剩 '+(arr.length-show.length);
+  }else{
+    cm.classList.add('hide');
+  }
+}
+$('opc-citymore').querySelector('button').onclick=function(){
+  opcState.climit+=60;renderCity();
+};
+
+opcState.view='table';syncView();renderOpc();
+})();
+</script>
+</body>
+</html>
