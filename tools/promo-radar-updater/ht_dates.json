@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-04T06:25:18.113Z",
+ "fetched": "2026-12-07T06:52:34.914Z",
  "list": [
   {
    "slug": "ht-b1147701ad424a16b45397a0a03eb124",
@@ -52,8 +52,8 @@
   {
    "slug": "ht-2027",
    "url": "https://hackertrip.space/hackathon/ht-2027",
-   "due": "2027-01-10",
-   "raw": "2027-01-10"
+   "due": "2026-12-31",
+   "raw": "2026-12-31 23:59"
   },
   {
    "slug": "ht-delin-residency-564a235f",
