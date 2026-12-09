@@ -480,7 +480,7 @@ footer .sig{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
     </div>
     <div class="sig">
-      <span>优刻得 ／ 外部合作推广信息源 · 数据更新于 <span id="ft-date"></span></span>
+      <span>优刻得 ／ 外部合作推广信息源 · 数据更新于 <span id="ft-date"></span> · <span id="ft-src"></span></span>
       <span id="fcount"></span>
     </div>
   </footer>
@@ -514,8 +514,12 @@ Object.keys(CN_NAME).forEach(function(k){
   if(META.opc.prov && META.opc.prov[k]!=null){META.opc.prov[CN_NAME[k]]=META.opc.prov[k];delete META.opc.prov[k];}
 });
 var BUILT=(window.ACT_U_META||{}).built||'未知';
-document.getElementById('hd-date').textContent='更新于 '+BUILT;
+// 原站数据状态：拉不到完整分享链接时明确写“未知”，不要让人以为原站也同步了
+var SRC=((window.ACT_U_META||{}).source)||{};
+var SRC_TXT=SRC.ok?'原站 已同步':'原站数据 未知';
+document.getElementById('hd-date').textContent='更新于 '+BUILT+' · '+SRC_TXT;
 document.getElementById('ft-date').textContent=BUILT;
+document.getElementById('ft-src').textContent=SRC_TXT;
 document.getElementById('ft-np').textContent=META.opc.namedPhone||0;
 function dateCell(a){
   // 跨年的日期带上年份，避免 01-09 被看成今年

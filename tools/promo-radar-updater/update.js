@@ -228,10 +228,23 @@ function applyPatch(m, p) {
 
 /* ---------- 主流程 ---------- */
 (async () => {
+  let sourceOk = null; // null = 本次没尝试拉原站
   if (process.argv.includes('--fetch')) {
     for (const [name, fn] of [['黑客松.com', fetchHks], ['原站', fetchSource], ['HackerTrip', fetchHt], ['活动结束日', fetchEnd]]) {
-      try { await fn(); console.log(name, '刷新完成'); } catch (e) { console.log(name, '刷新失败，沿用本地数据：', e.message); }
+      try { await fn(); console.log(name, '刷新完成'); if (name === '原站') sourceOk = true; }
+      catch (e) { console.log(name, '刷新失败，沿用本地数据：', e.message); if (name === '原站') sourceOk = false; }
     }
+  }
+  // 原站要求带完整分享链接，脚本拿不到；状态写入 source_state.json，页面据此显示“原站数据 未知”
+  const srcStateFile = P('source_state.json');
+  const srcState = fs.existsSync(srcStateFile)
+    ? JSON.parse(fs.readFileSync(srcStateFile, 'utf8'))
+    : { ok: null, checked: null, fetchedAt: null };
+  if (sourceOk !== null) {
+    srcState.ok = sourceOk;
+    srcState.checked = today;
+    if (sourceOk) srcState.fetchedAt = today;
+    fs.writeFileSync(srcStateFile, JSON.stringify(srcState, null, 2) + '\n');
   }
   const hksFile = fs.existsSync(P('hks_dates.json')) ? JSON.parse(fs.readFileSync(P('hks_dates.json'), 'utf8')) : { fetched: '', list: [] };
   const hks = new Map(hksFile.list.map(x => [norm(x.t), x]));
@@ -302,7 +315,8 @@ function applyPatch(m, p) {
   fs.writeFileSync(P('dup_review.md'), `# 疑似重复（${sus.length}）\n\n确认是同一场的，加到 update.js 的 ALIAS 表。\n\n${sus.join('\n') || '无'}\n`);
 
   const cnt = {}; out.forEach(r => { cnt[r.status] = (cnt[r.status] || 0) + 1; });
-  const meta = { built: today, total: out.length, status: cnt, hksFetched: hksFile.fetched.slice(0, 10) };
+  const meta = { built: today, total: out.length, status: cnt, hksFetched: hksFile.fetched.slice(0, 10),
+    source: { ok: srcState.ok === true, checked: srcState.checked || null, fetchedAt: srcState.fetchedAt || null } };
   fs.writeFileSync(P('ucloud_act.js'), '// 由 update.js 生成，请勿手改\nwindow.ACT_U_META = ' + JSON.stringify(meta) + ';\nwindow.ACT_U = ' + JSON.stringify(out) + ';\n');
 
   console.log('输入', alive.length, '→ 去重后', out.length, JSON.stringify(cnt), '合并组', out.filter(a => a.dup > 1).length, '日期冲突', out.filter(a => a.conflict).length);
